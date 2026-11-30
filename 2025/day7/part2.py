@@ -23,6 +23,8 @@ def eval_point(row: int, col: int, mtrx) -> None:
     global splits
     if row == len(mtrx):
         splits += 1
+        if splits % 100000 == 0:
+            print(splits, end="\r")
         return
     current_point = mtrx[row][col]
     if current_point == "." or current_point == "S":
